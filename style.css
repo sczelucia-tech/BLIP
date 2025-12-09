@@ -1,0 +1,285 @@
+@font-face {
+    /* Esta sección se mantiene, pero la fuente 'Robot Crush' ya no se usa en :root o body */
+    font-family: 'Robot Crush';
+    src: url('fonts/robot_crush/Robot Crush.ttf') format('truetype'); 
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap; 
+}
+
+
+:root {
+   
+    --cs-purple-dark: #3A2984;
+    --cs-purple-light: #5C4696;
+    
+    --bs-primary: var(--cs-purple-dark);
+    /* CAMBIO CLAVE: Usamos Helvetica Neue, Helvetica, o sans-serif como fallback */
+    --bs-font-sans-serif: 'Helvetica Neue', Helvetica, sans-serif; 
+}
+
+body {
+    /* CAMBIO CLAVE: Se elimina 'Robot Crush' */
+    font-family: var(--bs-font-sans-serif);
+    color: #333; 
+    background-color: #fff;
+}
+
+.bg-cs-purple {
+    background-color: var(--cs-purple-dark) !important;
+}
+
+.text-cs-purple {
+    color: var(--cs-purple-dark) !important;
+}
+
+.btn-cs-purple {
+    background-color: var(--cs-purple-dark);
+    border-color: var(--cs-purple-dark);
+    color: white;
+    padding: 0.75rem 1.5rem;
+    font-weight: 700;
+    transition: background-color 0.3s ease;
+}
+.btn-cs-purple:hover {
+    background-color: var(--cs-purple-light);
+    border-color: var(--cs-purple-light);
+    color: white;
+}
+
+.btn-outline-cs-purple {
+    color: white;
+    border-color: white;
+    border-width: 2px;
+    padding: 0.75rem 1.5rem;
+    font-weight: 600;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    border-radius: 0.5rem; 
+}
+.btn-outline-cs-purple:hover {
+    background-color: white;
+    color: var(--cs-purple-dark);
+    border-color: white;
+}
+
+
+.icon-square {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3.5rem; 
+    height: 3.5rem;
+    border-radius: 0.75rem; 
+    background-color: var(--cs-purple-dark);
+    color: white;
+    font-size: 1.75rem;
+    box-shadow: 0 0.5rem 1rem #3A2984; 
+    margin-bottom: 1rem; 
+}
+
+.navbar {
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+    box-shadow: none; 
+}
+.navbar-logo {
+    height: 60px; 
+    width: auto; 
+}
+.navbar-brand {
+    font-size: 1.75rem;
+    font-weight: 900 !important; 
+    /* CAMBIO: Se elimina 'Robot Crush' */
+    font-family: var(--bs-font-sans-serif);
+}
+.nav-link {
+    font-weight: 600;
+    transition: color 0.3s ease;
+    color: #ffffffbf !important; 
+}
+.nav-link:hover, .nav-link.active {
+    color: #ffffff !important; 
+}
+
+header {
+    min-height: 80vh; 
+    display: flex; 
+    align-items: center;
+    position: relative;
+    overflow: hidden; 
+}
+header h1 {
+    font-weight: 900 !important; 
+    line-height: 1.1;
+    font-size: 3.5rem; 
+    /* CAMBIO: Se elimina 'Robot Crush' */
+    font-family: var(--bs-font-sans-serif);
+}
+.image-placeholder {
+    height: 400px; 
+    background-color: rgba(255, 255, 255, 0.1); 
+    border-radius: 1rem;
+}
+
+.testimonial-stat-card {
+    position: absolute;
+    bottom: 2rem;
+    right: 2rem;
+    transform: none !important;
+    border-radius: 1rem;
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.2);
+}
+.testimonial-stat-card .icon-square {
+    background-color: #198754 !important; 
+    box-shadow: none;
+}
+.testimonial-stat-card strong {
+    /* CAMBIO: Se elimina 'Robot Crush' */
+    font-family: var(--bs-font-sans-serif);
+}
+
+.card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border-radius: 1.5rem; 
+    padding: 1.5rem;
+    min-height: 250px; 
+}
+.card:hover {
+    transform: translateY(-5px); 
+    box-shadow: 0 1rem 2rem rgba(0, 0, 0, 0.1) !important;
+}
+
+/* 1. Estilos para el Contenedor (para darle una altura fija) */
+.portfolio-item {
+    /* Define una altura fija para todos los contenedores */
+    height: 300px; /* Puedes ajustar este valor (ej: 250px, 350px) */
+    overflow: hidden; /* Esto recorta cualquier parte de la imagen que sobresalga */
+    border-radius: 8px; /* Opcional: para darle esquinas redondeadas */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Opcional: sombra sutil */
+}
+
+/* 2. Estilos para la Imagen (para cubrir el contenedor sin distorsión) */
+.portfolio-item img {
+    /* Asegura que la imagen ocupe el 100% del ancho y alto del contenedor */
+    width: 100%;
+    height: 100%;
+    /* Muy importante: hace que la imagen se recorte para cubrir el área sin estirarse */
+    object-fit: cover; 
+    /* Opcional: Transición para efectos de hover */
+    transition: transform 0.3s ease;
+}
+
+/* 3. Efecto Opcional al Pasar el Ratón */
+.portfolio-item img:hover {
+    /* Un ligero zoom al pasar el ratón */
+    transform: scale(1.05);
+}
+
+.testimonial-card {
+    border: 1px solid #eee;
+    background-color: white;
+    box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.08); 
+    transition: all 0.3s ease;
+    border-radius: 1.5rem;
+}
+.testimonial-card p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    /* CAMBIO: Se elimina 'Robot Crush' */
+    font-family: var(--bs-font-sans-serif);
+}
+.testimonial-card .text-warning {
+    letter-spacing: 0.1em; 
+}
+.testimonial-card img {
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border: 3px solid var(--cs-purple-dark);
+}
+.team-avatar {
+    /* Define un tamaño fijo para que todas las fotos sean idénticas */
+    width: 150px; 
+    height:150px; 
+    /* Asegura que la imagen se recorte para llenar el espacio sin estirarse */
+    object-fit: cover; 
+    /* Las siguientes ya las tienes, pero las incluimos por si acaso */
+    border-radius: 50%;
+    margin-bottom: 1rem; /* Margen inferior de Bootstrap mb-3 */
+}
+.form-control-lg {
+    border-radius: 0.75rem;
+    padding: 1rem 1.25rem;
+    /* CAMBIO: Se elimina font-family y se usa el valor heredado de body, pero lo dejamos apuntando a :root */
+    font-family: var(--bs-font-sans-serif);
+}
+.shadow-lg {
+    box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.175) !important; 
+    border-radius: 2rem;
+}
+
+footer {
+    border-top: 5px solid var(--cs-purple-light); 
+}
+footer a {
+    color: rgba(255, 255, 255, 0.7);
+}
+footer a:hover {
+    color: white;
+}
+/* CLASE EXISTENTE (PARA POSICIONAMIENTO Y FONDO) */
+.whatsapp-float {
+    position: fixed;
+    width: 60px;
+    height: 60px;
+    bottom: 20px;
+    right: 20px;
+    background-color: #25d366; /* Verde de WhatsApp */
+    border-radius: 50px;
+    text-align: center;
+    z-index: 1000;
+    box-shadow: 2px 2px 3px #999;
+    /* Centrado si el ícono fuera más pequeño que el contenedor */
+    display: flex; 
+    justify-content: center;
+    align-items: center;
+    transition: background-color 0.3s ease;
+}
+
+/* CLASE NUEVA (PARA LA IMAGEN) */
+.whatsapp-icon {
+    /* Asegura que la imagen no exceda el tamaño del círculo flotante */
+    width: 30px; 
+    height: 30px; 
+    /* Opcional: si tu imagen tiene fondo transparente y solo es el logo blanco */
+    /* filter: brightness(0) invert(1); */ 
+}
+.contact-info-bg {
+    /* Fondo */
+    background-color: #000000; 
+    /* Texto */
+    color: #ffffff; 
+    /* Espaciado (opcional, para que se vea mejor el fondo) */
+    padding: 10px 15px;
+    /* Para que el fondo solo abarque el ancho del texto */
+     margin-bottom: 0px;
+    /* Opcional: bordes redondeados */
+   
+}
+.qr-code-container {
+    /* CAMBIO AQUÍ: Reducimos el tamaño máximo del contenedor */
+    max-width: 500px; 
+    
+    margin-left: auto; 
+    margin-right: auto;
+    /* Asegúrate de mantener los demás estilos para centrado y sombra: */
+    /* p-4 bg-white rounded shadow-lg */
+}
+
+.qr-code-container .qr-image {
+    /* Mantenemos el 100% para que siempre llene el nuevo max-width */
+    width: 100%; 
+    height: auto;
+    display: block;
+}
